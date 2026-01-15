@@ -1,26 +1,273 @@
 @import "tailwindcss";
 
+/* 
+  ========================================
+  1. THEME CONFIGURATION
+  ======================================== 
+*/
+@theme {
+  /* Brand Colors */
+  --color-green: #004d43;        /* Dark Green (Buttons, Logo) */
+  --color-hero-green: #8ed462;   /* Bright Green (Hero Background) */
+  
+  --color-beige-400: #f2f0e9;    /* Main Background */
+  --color-beige-500: #e6e2d6;    /* Borders */
+  --color-charcoal: #1c1c1c;     /* Text */
+  --color-white: #ffffff;
+  
+  /* Accent Colors (for Timeline Cards) */
+  --color-red: #ff6b6b;
+  --color-yellow: #ffd166;
+  --color-blue: #06d6a0;
+  --color-pink: #ef476f;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, sans-serif;
+  
+  /* Layout */
+  --spacing-gutter: 1rem;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Animation */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* extra tokens needed by numbers stack */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --spacing: 0.25rem;
+  --vw: 1vw;
+  --grid-margin: 1.5rem;
+  /* reuse your gutter */
+  --grid-gutter: var(--spacing-gutter);
+
+  --menu-bar-height: 4rem;
+  --stacking-gap: 10vh;
+
+  --text-heading-lg: clamp(2.4rem, 2rem + 1vw, 3.2rem);
+  --text-heading-md: clamp(1.9rem, 1.6rem + 0.6vw, 2.5rem);
+  --text-heading-xl: 3.5rem;
+  --text-md: 1rem;
+  --text-lg: 1.0625rem;
+
+  --spacing-fluid-md: clamp(1.5rem, 1.2rem + 0.6vw, 2rem);
+  --spacing-fluid-lg: clamp(2rem, 1.6rem + 1vw, 3rem);
+  --spacing-fluid-3xl: clamp(4rem, 3rem + 3vw, 6rem);
+  --spacing-fluid-4xl: clamp(5rem, 4rem + 4vw, 8rem);
+  --spacing-fluid-xl: clamp(3rem, 2.4rem + 2vw, 4.5rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* 
+  ========================================
+  2. BASE RESETS
+  ======================================== 
+*/
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-beige-400);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
+
+/* 
+  ========================================
+  3. TIMELINE SECTION STYLES
+  ======================================== 
+*/
+.c-homepage-timeline {
+  position: relative;
+  background-color: var(--color-beige-400);
+  overflow: hidden;
+  padding-bottom: 10rem;
+}
+
+.c-homepage-timeline_intro {
+  position: relative;
+  z-index: 10;
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+}
+
+/* Timeline Cards */
+.c-homepage-timeline-cards {
+  position: relative;
+  margin-bottom: 8rem;
+}
+
+.c-tile-animated {
+  position: relative;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(100px);
+}
+
+.c-tile-animated_bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  z-index: -1;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.c-tile-animated_bg.-colored {
+  background-color: var(--color-bg);
+  transform: translate(12px, 12px);
+}
+
+.c-tile-animated:hover .c-tile-animated_bg.-colored {
+  transform: translate(18px, 18px);
+}
+
+.c-tile-animated_inner {
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  border: 1px solid var(--color-beige-500);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.c-tile-animated_title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--color-charcoal);
+  margin: 0;
+}
+
+.c-tile-animated_description {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: rgba(28, 28, 28, 0.75);
+  margin: 0;
+}
+
+/* TYPOGRAPHY UTILS */
+
+
+.heading-2xl {
+  font-size: clamp(3.75rem, 8vw, 6rem) !important;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+
+.heading-xs {
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem) !important;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+
+.body-md {
+  font-size: clamp(1.125rem, 1.2vw, 1.1875rem);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+
+/* FLUID SPACING UTILS */
+.py-fluid-4xl { padding-block: clamp(6rem, 10vw, 12rem); }
+.mt-fluid-2xl { margin-top: clamp(4rem, 6vw, 5rem); }
+.mt-60 { margin-top: 3.75rem; }
+.max-w-100 { max-width: 25rem; }
+.max-w-140 { max-width: 35rem; }
+.text-balance { text-wrap: balance; }
+
+/* BUTTON ANIMATION (advanced) */
+.c-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  height: var(--button-height, calc(var(--spacing) * 15));
+  padding: 0 var(--button-padding, calc(var(--spacing) * 2.5));
+  border-radius: var(--button-radius, var(--radius-full));
+  font-size: var(--button-font-size, clamp(0.875rem, 1.2vw, 1rem));
+  font-weight: 500;
+  color: var(--button-color, #fff);
+  background: var(--button-background, var(--color-hero-green));
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s var(--ease-out-expo);
+}
+
+.c-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-hero-green);
+  border-radius: var(--button-radius);
+  transform: scale(0.95);
+  z-index: -1;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+.group:hover .c-button::before,
+.c-button:hover::before {
+  transform: scale(1.05);
+}
+
+.c-button_label {
+  padding: 0 var(--button-padding);
+  transition: transform 0.3s var(--ease-out-expo);
+  z-index: 3;
+  display: inline-block;
+  transform: translate3d(0, 0, 0);
+}
+
+.group:hover .c-button_label,
+.c-button:hover .c-button_label {
+  transform: translate3d(calc(var(--button-icon-width, calc(var(--spacing) * 10)) + var(--button-gap, calc(var(--spacing) * 2))), 0, 0);
+}
+
+.c-button_icon {
+  width: var(--button-icon-width, calc(var(--spacing) * 10));
+  height: var(--button-icon-width);
+  background: var(--button-icon-background, var(--color-hero-green));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s var(--ease-out-expo);
+  flex-shrink: 0;
+}
+
+.c-button_icon.-hover {
+  position: absolute;
+  top: 50%;
+  left: var(--button-padding);
+  background: var(--button-icon-background-hover, #fff);
+  transform: translateY(-50%) scale(0);
+  z-index: 2;
+}
+
+.group:hover .c-button_icon.-default,
+.c-button:hover .c-button_icon.-default {
+  transform: scale(0);
+}
+
+.group:hover .c-button_icon.-hover,
+.c-button:hover .c-button_icon.-hover {
+  transform: translateY(-50%) scale(1);
+}
+
+/* Rive wrapper states */
+.rive-wrapper--hidden {
+  transform: translateY(100%);
+}
+.rive-wrapper--visible {
+  transform: translateY(12%);
+  transition: transform 300ms var(--ease-smooth);
+}
+
+
